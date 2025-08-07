@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Water Revolution | Evolvewater.ai</title>
+    <meta name="description" content="Join engineers, operators, and visionaries writing the future of water utilities through collaborative digital transformation combining Project 13, EUM, and AI governance.">
+    <meta name="keywords" content="water utilities, digital transformation, AI governance, Project 13, collaboration">
+    
+    <style>
+        /* Apple-inspired CSS following brand guidelines */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, 'SF Pro Text', 'Inter', sans-serif;
+            background: #FFFFFF;
+            color: #374151;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Typography */
+        .font-hero { font-size: 56px; line-height: 1.1; font-weight: 300; }
+        .font-h1 { font-size: 48px; line-height: 1.1; font-weight: 500; }
+        .font-h2 { font-size: 36px; line-height: 1.17; font-weight: 400; }
+        .font-h3 { font-size: 28px; line-height: 1.21; font-weight: 500; }
+        .font-large { font-size: 19px; line-height: 1.47; font-weight: 400; }
+        .font-body { font-size: 17px; line-height: 1.47; font-weight: 400; }
+        .font-callout { font-size: 16px; line-height: 1.5; font-weight: 400; }
+        .font-subhead { font-size: 15px; line-height: 1.47; font-weight: 500; }
+
+        /* Colors */
+        .text-space-gray { color: #374151; }
+        .text-silver { color: #9CA3AF; }
+        .text-aqua-bright { color: #007AFF; }
+        .text-ai-mint { color: #34D399; }
+        .text-mars-coral { color: #FF6B6B; }
+        .text-pure-white { color: #FFFFFF; }
+
+        .bg-pure-water { background: #FFFFFF; }
+        .bg-cloud-white { background: #F9F9F9; }
+        .bg-ocean-mist { background: #E3F2FD; }
+        .bg-light-silver { background: #F3F4F6; }
+
+        /* Gradients */
+        .gradient-hero {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F9F9F9 100%);
+        }
+        .gradient-section {
+            background: linear-gradient(135deg, #F9F9F9 0%, #E3F2FD 100%);
+        }
+        .gradient-mars {
+            background: linear-gradient(135deg, #FF6B6B 0%, #8B5CF6 100%);
+        }
+        .text-gradient-ai {
+            background: linear-gradient(135deg, #34D399, #007AFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .text-gradient-mars {
+            background: linear-gradient(135deg, #FF6B6B, #8B5CF6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #F3F4F6;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 0 24px;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .logo {
+            font-family: -apple-system, 'SF Pro Display', 'Inter', sans-serif;
+            font-size: 22px;
+            font-weight: 500;
+            color: #374151;
+            text-decoration: none;
+        }
+
+        .logo .ai {
+            color: #007AFF;
+        }
+
+        /* Cards */
+        .card {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(243, 244, 246, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .card.selected {
+            border: 2px solid #007AFF;
+            background: #E3F2FD;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #007AFF;
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background: #0056CC;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #F3F4F6;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #E3F2FD;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Form styles */
+        .input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #F3F4F6;
+            border-radius: 8px;
+            font-size: 17px;
+            background: #F9F9F9;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: #007AFF;
+            background: #FFFFFF;
+        }
+
+        .textarea {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #F3F4F6;
+            border-radius: 8px;
+            font-size: 17px;
+            background: #F9F9F9;
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .textarea:focus {
+            outline: none;
+            border-color: #007AFF;
+            background: #FFFFFF;
+        }
+
+        .select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #F3F4F6;
+            border-radius: 8px;
+            font-size: 17px;
+            background: #F9F9F9;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .select:focus {
+            outline: none;
+            border-color: #007AFF;
+            background: #FFFFFF;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+        /* Interest tags */
+        .interest-tag {
+            padding: 8px 16px;
+            background: #F3F4F6;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #9CA3AF;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            display: inline-block;
+            margin: 4px;
+        }
+
+        .interest-tag.selected {
+            background: #007AFF;
+            color: #FFFFFF;
+        }
+
+        /* Role icons */
+        .role-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 16px;
+            background: linear-gradient(135deg, #007AFF, #34D399);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .role-icon.mars {
+            background: linear-gradient(135deg, #FF6B6B, #8B5CF6);
+        }
+
+        /* Loading spinner */
+        .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #F3F4F6;
+            border-top: 2px solid #007AFF;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Animation */
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .font-hero { font-size: 36px; }
+            .font-h1 { font-size: 32px; }
+            .font-h2 { font-size: 28px; }
+            .container { padding: 0 16px; }
+            .section-padding { padding: 60px 0; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .btn { width: 100%; margin: 8px 0; }
+        }
+
+        /* Utilities */
+        .text-center { text-align: center; }
+        .mb-2 { margin-bottom: 8px; }
+        .mb-3 { margin-bottom: 12px; }
+        .mb-4 { margin-bottom: 16px; }
+        .mb-6 { margin-bottom: 24px; }
+        .mb-8 { margin-bottom: 32px; }
+        .mb-12 { margin-bottom: 48px; }
+        .mt-8 { margin-top: 32px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="logo">Evolvewater<span class="ai">.ai</span></a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-hero section-padding" style="padding-top: 120px;">
+        <div class="container text-center">
+            <h1 class="font-hero text-space-gray mb-6">
+                It's Time to Write the
+                <span class="text-gradient-ai">Future of Water Utilities</span>
+                Together
+            </h1>
+            <p class="font-large text-silver mb-8">
+                What if we stopped treating digital transformation like a separate initiative and started 
+                viewing it as what it really is—a new way to work that amplifies the humans that already 
+                keep our water flowing?
+            </p>
+            <div class="grid grid-3" style="max-width: 600px; margin: 0 auto;">
+                <div style="display: flex; align-items: center; gap: 8px; padding: 12px; background: #F9F9F9; border-radius: 24px;">
+                    <span style="font-size: 20px;">🌍</span>
+                    <span class="font-callout text-space-gray">Project 13</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; padding: 12px; background: #F9F9F9; border-radius: 24px;">
+                    <span style="font-size: 20px;">⚡</span>
+                    <span class="font-callout text-space-gray">EUM Framework</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; padding: 12px; background: #F9F9F9; border-radius: 24px;">
+                    <span style="font-size: 20px;">🤖</span>
+                    <span class="font-callout text-space-gray">AI Governance</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenge Statement -->
+    <section class="section-padding bg-pure-water">
+        <div class="container">
+            <div class="grid grid-2" style="align-items: center; gap: 64px;">
+                <div>
+                    <h2 class="font-h1 text-space-gray mb-6">
+                        Why This Integration <span class="text-gradient-mars">Matters Now</span>
+                    </h2>
+                    <p class="font-body text-space-gray mb-6">
+                        Water utilities worldwide are navigating an incredibly complex landscape. Project 13's enterprise 
+                        approach brings together owners, partners, advisers and suppliers, while the Ten Attributes provide 
+                        comprehensive frameworks for operations, infrastructure, and community welfare.
+                    </p>
+                    <p class="font-body text-space-gray mb-6">
+                        Meanwhile, artificial intelligence is reshaping everything. But here's what we've witnessed repeatedly: 
+                        utilities implement these approaches in isolation. The digital team focuses on AI and sensors. 
+                        The operations team follows EUM principles. Each speaks a different language.
+                    </p>
+                    <p class="font-body text-space-gray">
+                        <strong>We're calling for action.</strong> It's time to provide full guidance for how utilities 
+                        can put digital as core to their mission—by bringing together the largest possible cross-section 
+                        of voices to the global water community.
+                    </p>
+                </div>
+                
+                <div>
+                    <div class="gradient-section" style="padding: 32px; border-radius: 12px;">
+                        <div class="grid grid-2" style="gap: 16px; margin-bottom: 24px;">
+                            <div class="text-center" style="padding: 16px; background: #FFFFFF; border-radius: 12px;">
+                                <div style="font-size: 32px; margin-bottom: 8px;">🔧</div>
+                                <div class="font-callout text-space-gray">Operators</div>
+                            </div>
+                            <div class="text-center" style="padding: 16px; background: #FFFFFF; border-radius: 12px;">
+                                <div style="font-size: 32px; margin-bottom: 8px;">🏛️</div>
+                                <div class="font-callout text-space-gray">Regulators</div>
+                            </div>
+                            <div class="text-center" style="padding: 16px; background: #FFFFFF; border-radius: 12px;">
+                                <div style="font-size: 32px; margin-bottom: 8px;">🔬</div>
+                                <div class="font-callout text-space-gray">Researchers</div>
+                            </div>
+                            <div class="text-center" style="padding: 16px; background: #FFFFFF; border-radius: 12px;">
+                                <div style="font-size: 32px; margin-bottom: 8px;">🤖</div>
+                                <div class="font-callout text-space-gray">Data Scientists</div>
+                            </div>
+                        </div>
+                        <h3 class="font-h3 text-space-gray text-center mb-2">Global Collaboration</h3>
+                        <p class="font-body text-silver text-center">
+                            From Brisbane to Glasgow, Singapore to Oregon—bringing together voices from every corner of our industry.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Role Selection -->
+    <section class="gradient-section section-padding">
+        <div class="container">
+            <div class="text-center mb-12">
+                <h2 class="font-h1 text-space-gray mb-4">
+                    How You Can Contribute
+                </h2>
+                <p class="font-large text-silver" style="max-width: 800px; margin: 0 auto;">
+                    We need diverse expertise to create guidance that reflects the full complexity of keeping 
+                    water flowing safely to every community. Here's how you can be part of this initiative:
+                </p>
+            </div>
+
+            <div class="grid grid-3 mb-8">
+                <div class="card role-card" data-role="contributor">
+                    <div class="role-icon">👥</div>
+                    <h3 class="font-h3 text-space-gray mb-3 text-center">Contributor</h3>
+                    <p class="font-body text-silver mb-3 text-center">Water professionals sharing real-world implementation experiences</p>
+                    <p class="font-callout text-aqua-bright text-center">Operators, engineers, managers, data scientists</p>
+                </div>
+                
+                <div class="card role-card" data-role="reviewer">
+                    <div class="role-icon">💡</div>
+                    <h3 class="font-h3 text-space-gray mb-3 text-center">Reviewer</h3>
+                    <p class="font-body text-silver mb-3 text-center">Industry experts ensuring technical accuracy and practical guidance</p>
+                    <p class="font-callout text-aqua-bright text-center">Technical leads, consultants, academics</p>
+                </div>
+                
+                <div class="card role-card" data-role="sponsor">
+                    <div class="role-icon">🏢</div>
+                    <h3 class="font-h3 text-space-gray mb-3 text-center">Sponsor</h3>
+                    <p class="font-body text-silver mb-3 text-center">Organizations supporting collaborative, people-first digital transformation</p>
+                    <p class="font-callout text-aqua-bright text-center">Utilities, technology companies, foundations</p>
+                </div>
+            </div>
+
+            <div class="grid grid-2" style="max-width: 800px; margin: 0 auto;">
+                <div class="card role-card" data-role="partner">
+                    <div class="role-icon mars">🤝</div>
+                    <h3 class="font-h3 text-space-gray mb-3 text-center">Partner</h3>
+                    <p class="font-body text-silver mb-3 text-center">Organizations contributing resources, expertise, and distribution</p>
+                    <p class="font-callout text-mars-coral text-center">Water associations, regulatory bodies, research institutions</p>
+                </div>
+                
+                <div class="card role-card" data-role="champion">
+                    <div class="role-icon mars">🏆</div>
+                    <h3 class="font-h3 text-space-gray mb-3 text-center">Champion</h3>
+                    <p class="font-body text-silver mb-3 text-center">Utility leaders ready to pilot and share early implementations</p>
+                    <p class="font-callout text-mars-coral text-center">Utility executives, innovation directors, operations managers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interest Form -->
+    <section class="section-padding bg-pure-water">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="text-center mb-12">
+                    <h2 class="font-h1 text-space-gray mb-4">
+                        Ready to Join Us?
+                    </h2>
+                    <p class="font-large text-silver">
+                        Share your details and let's make this happen together. Your voice matters in shaping 
+                        the future of water utility management.
+                    </p>
+                </div>
+
+                <form id="interestForm" class="card">
+                    <div class="grid grid-2 mb-6">
+                        <div>
+                            <label class="font-subhead text-space-gray mb-2" style="display: block;">Full Name *</label>
+                            <input type="text" name="name" required class="input" placeholder="Your full name">
+                        </div>
+                        <div>
+                            <label class="font-subhead text-space-gray mb-2" style="display: block;">Email Address *</label>
+                            <input type="email" name="email" required class="input" placeholder="your.email@company.com">
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="font-subhead text-space-gray mb-2" style="display: block;">Company/Organization *</label>
+                        <input type="text" name="company" required class="input" placeholder="Your organization name">
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="font-subhead text-space-gray mb-3" style="display: block;">Selected Role *</label>
+                        <input type="hidden" name="role" id="selectedRole" required>
+                        <div id="roleDisplay" class="font-body text-silver" style="padding: 12px; background: #F9F9F9; border-radius: 8px;">
+                            Please select a role above
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="font-subhead text-space-gray mb-3" style="display: block;">Interest Areas (select all that apply)</label>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <button type="button" class="interest-tag" data-interest="project13">Project 13 Enterprise Models</button>
+                            <button type="button" class="interest-tag" data-interest="eum">Effective Utility Management</button>
+                            <button type="button" class="interest-tag" data-interest="ai-governance">AI Governance & Ethics</button>
+                            <button type="button" class="interest-tag" data-interest="digital-transformation">Digital Transformation</button>
+                            <button type="button" class="interest-tag" data-interest="mars-infrastructure">Mars Infrastructure</button>
+                            <button type="button" class="interest-tag" data-interest="emergency-response">Emergency Response Systems</button>
+                            <button type="button" class="interest-tag" data-interest="sustainability">Environmental Sustainability</button>
+                            <button type="button" class="interest-tag" data-interest="community-engagement">Community & Social Justice</button>
+                        </div>
+                        <input type="hidden" name="interests" id="selectedInterests">
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="font-subhead text-space-gray mb-2" style="display: block;">Experience Level</label>
+                        <select name="experience" class="select">
+                            <option value="">Select your experience level</option>
+                            <option value="student">Student/Early Career</option>
+                            <option value="professional">Professional (2-10 years)</option>
+                            <option value="senior">Senior Professional (10-20 years)</option>
+                            <option value="executive">Executive/Leadership (20+ years)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-8">
+                        <label class="font-subhead text-space-gray mb-2" style="display: block;">
+                            Tell us about your vision (optional)
+                        </label>
+                        <textarea name="message" class="textarea" placeholder="What challenges do you see in water infrastructure? How could we solve them better? What would you build for Mars? Share your vision..."></textarea>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" id="submitBtn" class="btn btn-primary">
+                            Join the Revolution →
+                        </button>
+                        <p class="font-callout text-silver mt-4">
+                            By submitting, you agree to be contacted about this collaborative initiative.
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Thank You Section (Hidden) -->
+    <section id="thankYouSection" class="gradient-mars section-padding hidden" style="min-height: 100vh; display: flex; align-items: center;">
+        <div class="container text-center">
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div style="width: 96px; height: 96px; margin: 0 auto 32px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;" class="animate-float">
+                    <span style="font-size: 48px;">🌊</span>
+                </div>
+                <h1 class="font-h1 text-pure-white mb-6">
+                    Thank You for Joining the Revolution
+                </h1>
+                <p class="font-large text-pure-white mb-8" style="opacity: 0.9;">
+                    Your expertise and vision are exactly what we need to write the future of water utilities together. 
+                    We'll be in touch soon with next steps for this collaborative initiative.
+                </p>
+                <button onclick="resetForm()" class="btn btn-secondary">
+                    Submit Another Interest
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Statement -->
+    <section class="gradient-mars section-padding">
+        <div class="container text-center">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <h2 class="font-h1 text-pure-white mb-6">
+                    Creating Better Tools for Better Outcomes
+                </h2>
+                <p class="font-large text-pure-white mb-8" style="opacity: 0.9;">
+                    At the end of the day, this is about creating better tools for the people who dedicate their 
+                    careers to keeping the water flowing. They deserve guidance that's as collaborative, practical, 
+                    and focused on real-world outcomes as they are.
+                </p>
+                <p class="font-body text-pure-white" style="opacity: 0.8;">
+                    The question isn't whether we can create something greater than the sum of its parts. 
+                    The question is whether you're ready to be part of writing the next chapter of water utility 
+                    management—one that puts people first, embraces collaboration, and uses technology responsibly 
+                    to serve every community.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Form handling
+        let selectedRole = '';
+        let selectedInterests = [];
+
+        // Role selection
+        document.querySelectorAll('.role-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove selection from all cards
+                document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+                
+                // Add selection to clicked card
+                this.classList.add('selected');
+                
+                // Update selected role
+                selectedRole = this.dataset.role;
+                document.getElementById('selectedRole').value = selectedRole;
+                
+                // Update display
+                const roleTitle = this.querySelector('h3').textContent;
+                document.getElementById('roleDisplay').textContent = `Selected: ${roleTitle}`;
+                document.getElementById('roleDisplay').style.color = '#007AFF';
+            });
+        });
+
+        // Interest selection
+        document.querySelectorAll('.interest-tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                const interest = this.dataset.interest;
+                
+                if (this.classList.contains('selected')) {
+                    // Remove selection
+                    this.classList.remove('selected');
+                    selectedInterests = selectedInterests.filter(i => i !== interest);
+                } else {
+                    // Add selection
+                    this.classList.add('selected');
+                    selectedInterests.push(interest);
+                }
+                
+                // Update hidden input
+                document.getElementById('selectedInterests').value = selectedInterests.join(',');
+            });
+        });
+
+        // Form submission
+        document.getElementById('interestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const formData = new FormData(this);
+            
+            // Show loading state
+            submitBtn.innerHTML = '<div class="loading-spinner"></div>Submitting...';
+            submitBtn.disabled = true;
+            
+            // Collect form data
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                company: formData.get('company'),
+                role: selectedRole,
+                interests: selectedInterests,
+                experience: formData.get('experience'),
+                message: formData.get('message'),
+                timestamp: new Date().toISOString()
+            };
+            
+            // Log to console (in production, this would be sent to a server)
+            console.log('🌊 New Interest Submission:', data);
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Hide main content
+                document.querySelectorAll('section:not(#thankYouSection)').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show thank you section
+                document.getElementById('thankYouSection').classList.remove('hidden');
+                document.getElementById('thankYouSection').style.display = 'flex';
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+                
+                // Reset button
+                submitBtn.innerHTML = 'Join the Revolution →';
+                submitBtn.disabled = false;
+            }, 1500);
+        });
+
+        // Reset form function
+        function resetForm() {
+            // Show main content
+            document.querySelectorAll('section:not(#thankYouSection)').forEach(section => {
+                section.style.display = 'block';
+            });
+            
+            // Hide thank you section
+            document.getElementById('thankYouSection').classList.add('hidden');
+            document.getElementById('thankYouSection').style.display = 'none';
+            
+            // Reset form
+            document.getElementById('interestForm').reset();
+            selectedRole = '';
+            selectedInterests = [];
+            
+            // Reset selections
+            document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+            document.querySelectorAll('.interest-tag').forEach(t => t.classList.remove('selected'));
+            
+            // Reset displays
+            document.getElementById('roleDisplay').textContent = 'Please select a role above';
+            document.getElementById('roleDisplay').style.color = '#9CA3AF';
+            document.getElementById('selectedRole').value = '';
+            document.getElementById('selectedInterests').value = '';
+            
+            // Scroll to form
+            document.getElementById('interestForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

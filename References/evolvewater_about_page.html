@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn & Evolve - Evolvewater.ai</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, 'SF Pro Text', 'Inter', sans-serif;
+            background: #FFFFFF;
+            color: #374151;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #F3F4F6;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 0 24px;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .logo {
+            font-family: -apple-system, 'SF Pro Display', 'Inter', sans-serif;
+            font-size: 22px;
+            font-weight: 500;
+            color: #374151;
+            text-decoration: none;
+        }
+
+        .logo .ai {
+            color: #007AFF;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #374151;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 400;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #007AFF;
+        }
+
+        .nav-links a.active {
+            color: #007AFF;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F9F9F9 100%);
+            padding: 120px 24px 80px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: -apple-system, 'SF Pro Display', 'Inter', sans-serif;
+            font-size: 56px;
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: #374151;
+        }
+
+        .hero .highlight {
+            color: #007AFF;
+        }
+
+        .hero p {
+            font-size: 22px;
+            color: #9CA3AF;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Interactive Tools Section */
+        .tools {
+            padding: 80px 24px;
+            background: #E3F2FD;
+        }
+
+        .tools-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .tools h2 {
+            font-family: -apple-system, 'SF Pro Display', 'Inter', sans-serif;
+            font-size: 48px;
+            font-weight: 400;
+            margin-bottom: 16px;
+            color: #374151;
+        }
+
+        .tools-subtitle {
+            font-size: 22px;
+            color: #9CA3AF;
+            margin-bottom: 64px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 80px;
+        }
+
+        .tool-card {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .tool-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, #007AFF, #34D399);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .tool-card h3 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #374151;
+        }
+
+        .tool-card p {
+            color: #9CA3AF;
+            font-size: 17px;
+            margin-bottom: 24px;
+        }
+
+        /* Prompt Generator */
+        .prompt-generator {
+            text-align: left;
+        }
+
+        .prompt-inputs {
+            margin-bottom: 24px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .input-group select,
+        .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #F3F4F6;
+            border-radius: 8px;
+            font-size: 17px;
+            background: #F9F9F9;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .input-group select:focus,
+        .input-group input:focus {
+            outline: none;
+            border-color: #007AFF;
+            background: #FFFFFF;
+        }
+
+        .generated-prompt {
+            background: #F9F9F9;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'SF Mono', 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: #374151;
+            min-height: 120px;
+            margin-bottom: 16px;
+            border: 1px solid #F3F4F6;
+        }
+
+        /* Idea Submitter */
+        .idea-form {
+            text-align: left;
+        }
+
+        .idea-form textarea {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #F3F4F6;
+            border-radius: 8px;
+            font-size: 17px;
+            background: #F9F9F9;
+            resize: vertical;
+            min-height: 120px;
+            margin-bottom: 16px;
+            font-family: inherit;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .idea-form textarea:focus {
+            outline: none;
+            border-color: #007AFF;
+            background: #FFFFFF;
+        }
+
+        .idea-categories {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .category-tag {
+            padding: 8px 16px;
+            background: #F3F4F6;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #9CA3AF;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .category-tag.selected {
+            background: #007AFF;
+            color: #FFFFFF;
+        }
+
+        /* Mission Section */
+        .mission {
+            padding: 80px 24px;
+            background: #FFFFFF;
+        }
+
+        .mission-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .mission-text h2 {
+            font-family: -apple-system, 'SF Pro Display', 'Inter', sans-serif;
+            font-size: 48px;
+            font-weight: 400;
+            margin-bottom: 24px;
+            color: #374151;
+        }
+
+        .mission-text p {
+            font-size: 19px;
+            margin-bottom: 24px;
+            color: #374151;
+        }
+
+        .mission-visual {
+            background: linear-gradient(135deg, #F9F9F9, #E3F2FD);
+            border-radius: 12px;
+            padding: 48px;
+            text-align: center;
+        }
+
+        .collaboration-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, #007AFF, #34D399);
+            border-radius: 50%;
+            position: relative;
+            animation: pulse 2s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Learning Paths */
+        .learning-paths {
+            padding: 80px 24px;
+            background: linear-gradient(135deg, #F9F9F9 0%, #E3F2FD 100%);
+        }
+
+        .learning-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .learning-content h2 {
+            font-family: -apple-system, 'SF Pro Display', 'Inter', sans-serif;
+            font-size: 48px;
+            font-weight: 400;
+            margin-bottom: 16px;
+            color: #374151;
+        }
+
+        .learning-subtitle {
+            font-size: 22px;
+            color: #9CA3AF;
+            margin-bottom: 64px;
+        }
+
+        .paths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .path-card {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 32px;
+            text-align: left;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .path-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .path-emoji {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .path-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #374151;
+        }
+
+        .path-card p {
+            color: #9CA3AF;
+            font-size: 17px;
+            margin-bottom: 16px;
+        }
+
+        .path-progress {
+            font-size: 14px;
+            color: #007AFF;
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #007AFF;
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background: #0056CC;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #F3F4F6;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #E3F2FD;
+        }
+
+        .btn-small {
+            padding: 12px 24px;
+            font-size: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #374151;
+            color: #FFFFFF;
+            padding: 64px 24px 32px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer h3 {
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 16px;
+        }
+
+        .footer p {
+            font-size: 17px;
+            color: #9CA3AF;
+            margin-bottom: 32px;
+        }
+
+        .footer-note {
+            font-size: 15px;
+            color: #9CA3AF;
+            border-top: 1px solid #4B5563;
+            padding-top: 32px;
+            margin-top: 32px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 19px;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-content {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .mission-text h2,
+            .tools h2,
+            .learning-content h2,
+            .footer h3 {
+                font-size: 36px;
+            }
+
+            .btn {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="logo">Evolvewater<span class="ai">.ai</span></a>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Learn</a></li>
+                <li><a href="#">Community</a></li>
+                <li><a href="#">Mars Mission</a></li>
+                <li><a href="#">Research</a></li>
+                <li><a href="#">Join Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Learn to <span class="highlight">Evolve</span> Water Together</h1>
+            <p>Join engineers, operators, and visionaries collaborating to revolutionize water infrastructure—from neighborhood pipes to Mars colonies.</p>
+            <div class="hero-cta">
+                <a href="#tools" class="btn btn-primary">Start Building</a>
+                <a href="#learn" class="btn btn-secondary">Explore Learning</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Tools Section -->
+    <section class="tools" id="tools">
+        <div class="tools-content">
+            <h2>Build the Future</h2>
+            <p class="tools-subtitle">Use AI to generate water infrastructure solutions and submit your breakthrough ideas.</p>
+            
+            <div class="tools-grid">
+                <!-- Prompt Generator -->
+                <div class="tool-card prompt-generator">
+                    <div class="tool-icon">🤖</div>
+                    <h3>AI Prompt Generator</h3>
+                    <p>Generate AI prompts for solving specific water challenges using intelligent templates.</p>
+                    
+                    <div class="prompt-inputs">
+                        <div class="input-group">
+                            <label>Challenge Type</label>
+                            <select id="challengeType">
+                                <option>Water Treatment</option>
+                                <option>Pipeline Infrastructure</option>
+                                <option>Mars Colony Life Support</option>
+                                <option>Leak Detection</option>
+                                <option>Quality Monitoring</option>
+                                <option>Emergency Response</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Location/Environment</label>
+                            <input type="text" id="location" placeholder="e.g., Urban area, Mars habitat, Rural community">
+                        </div>
+                        <div class="input-group">
+                            <label>Specific Focus</label>
+                            <input type="text" id="focus" placeholder="e.g., Cost reduction, AI automation, Sustainability">
+                        </div>
+                    </div>
+                    
+                    <div class="generated-prompt" id="generatedPrompt">
+                        Your AI prompt will appear here...
+                    </div>
+                    
+                    <button class="btn btn-primary btn-small" onclick="generatePrompt()">Generate Prompt</button>
+                    <button class="btn btn-secondary btn-small" onclick="copyPrompt()">Copy to Clipboard</button>
+                </div>
+
+                <!-- Idea Submitter -->
+                <div class="tool-card idea-form">
+                    <div class="tool-icon">💡</div>
+                    <h3>Submit Your Idea</h3>
+                    <p>Share your water innovation concept with our global community of builders.</p>
+                    
+                    <textarea id="ideaText" placeholder="Describe your water innovation idea. How could we solve this challenge better? What would you build for Mars? Share your vision..."></textarea>
+                    
+                    <div class="idea-categories">
+                        <button class="category-tag" onclick="toggleCategory(this)">Earth Infrastructure</button>
+                        <button class="category-tag" onclick="toggleCategory(this)">Mars Colony</button>
+                        <button class="category-tag" onclick="toggleCategory(this)">AI/Automation</button>
+                        <button class="category-tag" onclick="toggleCategory(this)">Sustainability</button>
+                        <button class="category-tag" onclick="toggleCategory(this)">Emergency Systems</button>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-small" onclick="submitIdea()">Submit Idea</button>
+                    <button class="btn btn-secondary btn-small" onclick="clearIdea()">Clear Form</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission">
+        <div class="mission-content">
+            <div class="mission-text">
+                <h2>Our Learning Mission</h2>
+                <p>Water challenges are too complex for any one person or company to solve alone. That's why we're building a collaborative platform where engineers, operators, politicians, and dreamers can learn from each other.</p>
+                <p>Together, we're not just fixing pipes—we're designing the water systems that will sustain human civilization across multiple planets.</p>
+            </div>
+            <div class="mission-visual">
+                <div class="collaboration-icon">🌊</div>
+                <h3 style="color: #374151; margin-bottom: 8px;">Collective Intelligence</h3>
+                <p style="color: #9CA3AF; font-size: 17px;">When we combine human creativity with AI power, we can solve anything.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Paths Section -->
+    <section class="learning-paths" id="learn">
+        <div class="learning-content">
+            <h2>Start Your Evolution</h2>
+            <p class="learning-subtitle">Choose your path and begin transforming how humanity manages water.</p>
+            
+            <div class="paths-grid">
+                <div class="path-card">
+                    <div class="path-emoji">🔧</div>
+                    <h3>For Engineers</h3>
+                    <p>Learn AI-powered design patterns, Mars-grade materials, and next-gen monitoring systems.</p>
+                    <div class="path-progress">12 modules • Start with "AI in Water Design"</div>
+                </div>
+                
+                <div class="path-card">
+                    <div class="path-emoji">⚙️</div>
+                    <h3>For Operators</h3>
+                    <p>Master intelligent operations, predictive maintenance, and automated response systems.</p>
+                    <div class="path-progress">8 modules • Start with "Smart Operations"</div>
+                </div>
+                
+                <div class="path-card">
+                    <div class="path-emoji">🏛️</div>
+                    <h3>For Leaders</h3>
+                    <p>Understand policy implications, funding strategies, and planetary-scale infrastructure planning.</p>
+                    <div class="path-progress">6 modules • Start with "Infrastructure Policy"</div>
+                </div>
+                
+                <div class="path-card">
+                    <div class="path-emoji">🚀</div>
+                    <h3>Mars Specialists</h3>
+                    <p>Deep dive into closed-loop systems, extreme environment engineering, and life support design.</p>
+                    <div class="path-progress">15 modules • Start with "Mars Water Basics"</div>
+                </div>
+                
+                <div class="path-card">
+                    <div class="path-emoji">🤖</div>
+                    <h3>AI Innovators</h3>
+                    <p>Build intelligent water systems using machine learning, IoT integration, and predictive analytics.</p>
+                    <div class="path-progress">10 modules • Start with "Water Data Science"</div>
+                </div>
+                
+                <div class="path-card">
+                    <div class="path-emoji">🌱</div>
+                    <h3>Sustainability Experts</h3>
+                    <p>Design circular water systems, renewable energy integration, and environmental restoration.</p>
+                    <div class="path-progress">9 modules • Start with "Circular Water Systems"</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>Ready to Evolve Water?</h3>
+            <p>Join thousands of engineers, operators, and visionaries building humanity's water future together.</p>
+            <a href="#" class="btn btn-primary">Join the Community</a>
+        </div>
+        <div class="footer-note">
+            <p>© 2025 Evolvewater.ai • A collaborative platform for water innovation</p>
+        </div>
+    </footer>
+
+    <script>
+        // Prompt Generator
+        function generatePrompt() {
+            const challengeType = document.getElementById('challengeType').value;
+            const location = document.getElementById('location').value || 'specified environment';
+            const focus = document.getElementById('focus').value || 'optimal performance';
+            
+            const prompts = {
+                'Water Treatment': `Design an AI-powered water treatment system for ${location} that optimizes for ${focus}. Consider: 1) Real-time water quality monitoring, 2) Automated chemical dosing, 3) Predictive maintenance schedules, 4) Energy efficiency optimization, 5) Emergency response protocols. What sensors, algorithms, and interface would you implement?`,
+                
+                'Pipeline Infrastructure': `Create an intelligent pipeline infrastructure solution for ${location} focusing on ${focus}. Include: 1) Smart leak detection using IoT sensors, 2) Predictive failure analysis, 3) Automated pressure regulation, 4) Remote monitoring capabilities, 5) Maintenance scheduling AI. How would you integrate these systems?`,
+                
+                'Mars Colony Life Support': `Design a closed-loop water life support system for Mars colonies in ${location} optimized for ${focus}. Consider: 1) Water recycling and purification, 2) Atmospheric water harvesting, 3) Redundant safety systems, 4) Resource efficiency, 5) Emergency backup protocols. What would this system look like?`,
+                
+                'Leak Detection': `Develop an AI-driven leak detection system for ${location} that prioritizes ${focus}. Include: 1) Multi-sensor fusion (acoustic, pressure, flow), 2) Machine learning anomaly detection, 3) Precise leak localization, 4) Automated alert systems, 5) Integration with repair workflows. How would you train and deploy this system?`,
+                
+                'Quality Monitoring': `Build a continuous water quality monitoring solution for ${location} emphasizing ${focus}. Features: 1) Real-time chemical analysis, 2) Biological contamination detection, 3) Predictive quality modeling, 4) Automated sampling, 5) Regulatory compliance tracking. What technologies would you combine?`,
+                
+                'Emergency Response': `Create an emergency water response system for ${location} designed for ${focus}. Elements: 1) Rapid deployment capabilities, 2) Portable treatment units, 3) Communication networks, 4) Resource coordination, 5) Population needs assessment. How would you orchestrate this response?`
+            };
+            
+            document.getElementById('generatedPrompt').textContent = prompts[challengeType];
+        }
+        
+        function copyPrompt() {
+            const promptText = document.getElementById('generatedPrompt').textContent;
+            if (promptText && promptText !== 'Your AI prompt will appear here...') {
+                navigator.clipboard.writeText(promptText);
+                // Simple feedback
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => btn.textContent = originalText, 2000);
+            }
+        }
+        
+        // Idea Submitter
+        function toggleCategory(btn) {
+            btn.classList.toggle('selected');
+        }
+        
+        function submitIdea() {
+            const ideaText = document.getElementById('ideaText').value;
+            const selectedCategories = Array.from(document.querySelectorAll('.category-tag.selected')).map(tag => tag.textContent);
+            
+            if (ideaText.trim()) {
+                // Simple success feedback
+                alert('Thank you! Your idea has been submitted to our community for collaboration.');
+                clearIdea();
+            } else {
+                alert('Please describe your idea before submitting.');
+            }
+        }
+        
+        function clearIdea() {
+            document.getElementById('ideaText').value = '';
+            document.querySelectorAll('.category-tag.selected').forEach(tag => {
+                tag.classList.remove('selected');
+            });
+        }
+        
+        // Generate initial prompt on page load
+        window.addEventListener('load', generatePrompt);
+    </script>
+</body>
+</html>

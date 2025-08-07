@@ -1,0 +1,30 @@
+{
+  "name": "evolvewater-interested-page",
+  "version": "1.0.0",
+  "description": "Standalone interested page for evolvewater.ai water revolution collaboration",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "serve": "node server.js",
+    "build": "echo 'Static build - no build step required'",
+    "vercel-build": "echo 'Vercel build complete'"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "open": "^8.4.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "evolvewater",
+    "water-infrastructure", 
+    "collaboration",
+    "standalone",
+    "vercel"
+  ],
+  "author": "Evolvewater.ai",
+  "license": "MIT"
+}
