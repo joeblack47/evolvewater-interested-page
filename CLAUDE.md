@@ -328,6 +328,111 @@ describe('API Endpoint', () => {
 });
 ```
 
+## GitHub Synchronization Requirements
+
+### 🔄 MANDATORY: GitHub Repository Sync
+
+This codebase MUST be synchronized with the GitHub repository at: https://github.com/joeblack47/evolvewater-interested-page
+
+### GitHub Best Practices - ALWAYS Follow:
+
+1. **Branching Strategy**:
+   - NEVER commit directly to `main` branch
+   - Create feature branches with descriptive names: `feature/add-validation`, `fix/form-submission`, `docs/update-readme`
+   - Branch from latest `main` before starting work
+   - Keep branches focused on single features/fixes
+
+2. **Commit Standards**:
+   ```bash
+   # ✅ REQUIRED commit message format
+   <type>: <short description>
+   
+   [optional body with more details]
+   
+   # Types: feat, fix, docs, style, refactor, test, chore
+   # Examples:
+   feat: add email validation to interest form
+   fix: resolve form submission error handling
+   docs: update API documentation
+   ```
+
+3. **Pull Request Requirements**:
+   - Create PR with descriptive title and body
+   - Reference any related issues
+   - Ensure all checks pass before merging
+   - Request review when needed
+   - Use PR template if available
+
+4. **Before Pushing Code**:
+   ```bash
+   # ✅ ALWAYS run these checks before pushing
+   git status                    # Check changed files
+   git diff                       # Review changes
+   npm test                       # Run tests if available
+   git pull origin main          # Get latest changes
+   git push origin <branch-name> # Push to feature branch
+   ```
+
+5. **Sync Workflow**:
+   ```bash
+   # ✅ REQUIRED workflow for changes
+   1. git checkout main
+   2. git pull origin main
+   3. git checkout -b feature/your-feature-name
+   4. # Make your changes
+   5. git add .
+   6. git commit -m "type: description"
+   7. git push -u origin feature/your-feature-name
+   8. # Create PR on GitHub
+   ```
+
+6. **Conflict Resolution**:
+   - Always pull latest `main` before creating PR
+   - Resolve conflicts locally, test thoroughly
+   - Never force push to shared branches
+   - Communicate with team during conflict resolution
+
+7. **Protected Files**:
+   - `.github/workflows/*` - CI/CD workflows (modify with caution)
+   - `vercel.json` - Deployment configuration
+   - Security-sensitive files require extra review
+
+8. **Issue Tracking**:
+   - Link commits to issues using `#issue-number`
+   - Close issues automatically with `Fixes #issue-number` in PR description
+   - Keep issues updated with progress
+
+9. **Code Review Checklist**:
+   - [ ] Code follows project guidelines
+   - [ ] Tests pass locally
+   - [ ] No console errors
+   - [ ] Security best practices followed
+   - [ ] Documentation updated if needed
+   - [ ] PR description is clear and complete
+
+10. **Emergency Hotfix Protocol**:
+    ```bash
+    # For critical production fixes only
+    git checkout main
+    git pull origin main
+    git checkout -b hotfix/critical-issue
+    # Make minimal fix
+    git push -u origin hotfix/critical-issue
+    # Create PR marked as HOTFIX
+    ```
+
+### GitHub Actions & CI/CD:
+- All pushes trigger automated checks
+- PRs must pass all checks before merge
+- Monitor Actions tab for build status
+- Fix failing checks immediately
+
+### Repository Maintenance:
+- Keep branches clean - delete after merge
+- Use GitHub Issues for tracking work
+- Maintain clear PR descriptions
+- Regular dependency updates via Dependabot
+
 ## Forbidden Actions
 
 ### ❌ NEVER Do These:
@@ -341,6 +446,11 @@ describe('API Endpoint', () => {
 8. **Remove error handling** - All functions must have proper error handling
 9. **Ignore responsive design** - All changes must work on mobile/tablet/desktop
 10. **Skip security measures** - Every input and API endpoint must be secured
+11. **Push directly to main branch** - Always use feature branches and PRs
+12. **Force push to shared branches** - Preserve commit history
+13. **Commit sensitive data** - Use environment variables for secrets
+14. **Ignore failing CI/CD checks** - Fix issues before merging
+15. **Skip GitHub sync requirements** - All changes must go through proper Git workflow
 
 ## Code Review Self-Check
 
